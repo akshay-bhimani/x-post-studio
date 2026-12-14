@@ -1,0 +1,48 @@
+{
+  "version": "2026-11-23.1",
+  "last_reviewed": "2026-11-23",
+  "review_note": "help.x.com pages returned HTTP 403 to automated fetch on 2026-11-23; X Rules, authenticity, automation, posting, video and image-description facts below are search-derived and must be re-confirmed in a browser. docs.x.com, twitter-text and Google Chat docs were fetched directly.",
+  "sources": [
+    { "title": "X Rules", "url": "https://help.x.com/en/rules-and-policies/x-rules", "fetch": "search-derived" },
+    { "title": "X Authenticity", "url": "https://help.x.com/en/rules-and-policies/authenticity", "fetch": "search-derived" },
+    { "title": "X Automation Rules", "url": "https://help.x.com/en/rules-and-policies/x-automation", "fetch": "search-derived" },
+    { "title": "Copypasta and duplicate content", "url": "https://help.x.com/en/rules-and-policies/copypasta-duplicate-content", "fetch": "search-derived" },
+    { "title": "Synthetic and manipulated media", "url": "https://help.x.com/en/rules-and-policies/manipulated-media", "fetch": "search-derived" },
+    { "title": "How to post", "url": "https://help.x.com/en/using-x/how-to-post", "fetch": "search-derived" },
+    { "title": "X videos", "url": "https://help.x.com/en/using-x/x-videos", "fetch": "search-derived" },
+    { "title": "Image descriptions", "url": "https://help.x.com/en/using-x/write-image-descriptions", "fetch": "search-derived" },
+    { "title": "Counting characters", "url": "https://docs.x.com/fundamentals/counting-characters", "fetch": "ok" },
+    { "title": "Media best practices", "url": "https://docs.x.com/x-api/media/quickstart/best-practices", "fetch": "ok" },
+    { "title": "User posts timeline", "url": "https://docs.x.com/x-api/users/get-posts", "fetch": "ok" },
+    { "title": "twitter-text v3 config", "url": "https://github.com/twitter/twitter-text/blob/master/config/v3.json", "fetch": "ok" },
+    { "title": "Google Chat incoming webhooks", "url": "https://developers.google.com/workspace/chat/quickstart/webhooks", "fetch": "ok" }
+  ],
+  "limits": {
+    "caption_weighted_max": 280,
+    "url_weight": 23,
+    "alt_text_max": 1000,
+    "image": { "max_bytes": 5242880, "formats": ["image/jpeg", "image/png"] },
+    "gif": { "max_bytes": 15728640, "max_width": 1280, "max_height": 1080, "max_frames": 350 },
+    "video_conservative_preset": {
+      "note": "Conservative preset chosen well inside documented post-video limits (8 GB, 0.5 s–20 min default) and DM limits (512 MB, 140 s).",
+      "container": "mp4", "video_codec": "h264", "profile": "High", "pix_fmt": "yuv420p", "max_fps": 60, "fps": 30,
+      "sizes": ["1280x720", "720x1280", "720x720"], "max_width": 1280, "max_height": 1280,
+      "aspect_min": 0.3333, "aspect_max": 3.0,
+      "min_duration_s": 0.5, "max_duration_s": 60, "max_bytes": 104857600,
+      "audio_codec": "aac", "audio_channels_max": 2
+    }
+  },
+  "rules": [
+    { "id": "spam_duplicate", "category": "Platform manipulation & spam", "summary": "No repeated identical or substantially similar posts; no artificial amplification.", "check": "duplicate_detector" },
+    { "id": "engagement_bait", "category": "Platform manipulation & spam", "summary": "No inauthentic engagement prompts (like/repost-to-win, follow-for-follow, 'tag 3 friends').", "check": "pattern", "patterns": ["\\b(like|rt|repost|retweet|share)\\s*(\\+|and|&|if|to)\\s*(follow|win|enter)", "\\btag\\s+\\d+\\s+friends?\\b", "\\bfollow\\s+for\\s+follow\\b", "\\bf4f\\b", "\\bclick\\s+(the\\s+)?link\\s+(fast|now)\\s+before\\b"] },
+    { "id": "manipulative_mentions", "category": "Automation", "summary": "No unsolicited bulk @mentions or automated replies; drafts must not mention accounts that have not opted in.", "check": "mentions", "max_mentions": 0 },
+    { "id": "hashtag_abuse", "category": "Authenticity", "summary": "No excessive or unrelated hashtags, no trend hijacking.", "check": "hashtags", "max_hashtags": 2 },
+    { "id": "harassment", "category": "Safety", "summary": "No abuse, harassment or targeting of individuals or competitors.", "check": "pattern", "patterns": ["\\b(idiots?|losers?|scam(mers)?|frauds?)\\b"] },
+    { "id": "privacy", "category": "Privacy", "summary": "No private information (phone numbers, personal emails, addresses) of individuals.", "check": "pii" },
+    { "id": "ip_rights", "category": "Intellectual property", "summary": "Only media with commercial-use permission; restricted assets, third-party logos and unreleased faces are excluded.", "check": "asset_rights" },
+    { "id": "synthetic_media", "category": "Synthetic & manipulated media", "summary": "No deceptive synthetic media; generated backgrounds only when the brand enables and approves them, and never presented as real product photography.", "check": "asset_provenance" },
+    { "id": "regulated_claims", "category": "Regulated content / misleading claims", "summary": "Certifications, ratings, protection limits, medical claims, quantified outcomes and guarantees require approved model-specific evidence.", "check": "claims" },
+    { "id": "no_reach_promises", "category": "Misleading", "summary": "Never promise reach, ranking, virality or immunity from enforcement.", "check": "pattern", "patterns": ["\\bguaranteed\\s+(reach|views|followers|engagement)\\b", "\\bgo(es)?\\s+viral\\b", "\\balgorithm[- ]proof\\b"] },
+    { "id": "sensitive_media", "category": "Sensitive media", "summary": "No graphic or adult media; sensitive local incidents pause promotional treatment.", "check": "context_sensitivity" }
+  ]
+}

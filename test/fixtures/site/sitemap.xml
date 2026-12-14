@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>{{BASE}}/</loc></url>
+  <url><loc>{{BASE}}/products/ember-guard</loc></url>
+  <url><loc>{{BASE}}/products/forgemaster-suit</loc></url>
+  <url><loc>{{BASE}}/services/fit-check</loc></url>
+  <url><loc>{{BASE}}/blog/heat-stress-checklist</loc></url>
+  <url><loc>{{BASE}}/private/pricing-draft</loc></url>
+</urlset>
